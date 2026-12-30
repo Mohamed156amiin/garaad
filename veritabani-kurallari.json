@@ -1,0 +1,25 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "r": {
+      "$kod": {
+        ".read": "$kod.length === 6",
+        "i": {
+          ".write": "$kod.length === 6 && !data.exists()",
+          ".validate": "newData.hasChildren(['g','o','h','z']) && newData.child('g').isString() && newData.child('g').val().length <= 12 && newData.child('o').isString() && newData.child('o').val().length <= 120 && newData.child('z').isNumber() && newData.child('h/u').isString() && newData.child('h/u').val().length <= 60 && newData.child('h/n').isString() && newData.child('h/n').val().length <= 24"
+        },
+        "j": {
+          ".write": "!data.exists() && data.parent().child('i').exists()",
+          ".validate": "newData.hasChildren(['u','n']) && newData.child('u').isString() && newData.child('u').val().length <= 60 && newData.child('n').isString() && newData.child('n').val().length <= 24"
+        },
+        "l": {
+          "$n": {
+            ".write": "!data.exists() && data.parent().parent().child('i').exists() && $n.matches(/^[0-9]+$/) && $n.length <= 4",
+            ".validate": "newData.hasChildren(['k','s','i']) && newData.child('k').isString() && newData.child('k').val().length <= 2 && (newData.child('s').val() === 0 || newData.child('s').val() === 1) && newData.child('i').isString() && newData.child('i').val().length <= 12 && (!newData.child('v').exists() || (newData.child('v').isString() && newData.child('v').val().length <= 12))"
+          }
+        }
+      }
+    }
+  }
+}
